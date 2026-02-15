@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TikTok Shop Design System */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+
+    /* TikTok Pink/Red */
+    --primary: 348 98% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 13%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 13%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 348 98% 58%;
+
+    --radius: 0.5rem;
+
+    /* TikTok Shop Specific */
+    --tiktok-red: 348 98% 58%;
+    --tiktok-green: 152 69% 45%;
+    --tiktok-orange: 25 95% 53%;
+    --tiktok-yellow: 45 93% 58%;
+    --tiktok-gray: 0 0% 45%;
+    --tiktok-light-gray: 0 0% 96%;
+    --tiktok-dark: 0 0% 13%;
+    
+    /* Discount badge */
+    --badge-discount: 348 98% 58%;
+    --badge-flash: 25 95% 53%;
+    
+    /* Progress bar */
+    --progress-bg: 25 95% 90%;
+    --progress-fill: 25 95% 53%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 348 98% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 348 98% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+@layer components {
+  .tiktok-badge {
+    @apply inline-flex items-center px-1.5 py-0.5 text-xs font-medium rounded;
+  }
+  
+  .tiktok-badge-discount {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .tiktok-badge-flash {
+    @apply text-primary font-semibold;
+  }
+  
+  .tiktok-badge-frete {
+    @apply text-tiktok-green font-medium;
+  }
+  
+  .tiktok-btn-buy {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-full font-medium flex items-center gap-1.5;
+  }
+  
+  .tiktok-progress-bar {
+    @apply h-4 rounded-full overflow-hidden;
+    background: hsl(var(--progress-bg));
+  }
+  
+  .tiktok-progress-fill {
+    @apply h-full rounded-full flex items-center justify-end pr-1 text-[10px] text-white font-medium;
+    background: linear-gradient(90deg, hsl(var(--tiktok-orange)), hsl(348 98% 58%));
+  }
+  
+  .tiktok-tab {
+    @apply px-4 py-3 text-sm font-medium text-muted-foreground border-b-2 border-transparent transition-colors;
+  }
+  
+  .tiktok-tab-active {
+    @apply text-foreground border-foreground;
+  }
+  
+  .tiktok-search-bar {
+    @apply flex items-center gap-2 bg-secondary rounded-full px-4 py-2 flex-1;
+  }
+  
+  .tiktok-card-product {
+    @apply bg-card rounded-lg overflow-hidden;
+  }
+  
+  .tiktok-price {
+    @apply text-primary font-bold;
+  }
+  
+  .tiktok-price-original {
+    @apply text-muted-foreground line-through text-sm;
+  }
+  
+  .tiktok-bottom-bar {
+    @apply fixed bottom-0 left-0 right-0 bg-background border-t border-border px-4 py-3 flex items-center gap-3 z-50;
+  }
+}

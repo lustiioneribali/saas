@@ -1,0 +1,1 @@
+ALTER TABLE public.orders ADD COLUMN api_response jsonb DEFAULT NULL;
